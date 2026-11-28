@@ -45,7 +45,7 @@ Instead of connecting a flat CSV directly to Power BI, I engineered a relational
 ---
 
 ## 📂 Repository Structure
-
+```text
 ├── data/
 │   └── raw/                   # Raw Kaggle Superstore CSV dataset
 ├── sql/
@@ -54,3 +54,4 @@ Instead of connecting a flat CSV directly to Power BI, I engineered a relational
 ├── images/                    # Dashboard screenshots (Upcoming)
 ├── LICENSE                    # MIT License
 └── README.md
+```
