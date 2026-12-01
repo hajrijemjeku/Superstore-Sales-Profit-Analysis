@@ -36,11 +36,18 @@ Instead of connecting a flat CSV directly to Power BI, I engineered a relational
 
 ---
 
-## 📊 Phase 2: Power BI Dashboard & Key Insights *(Coming Next)*
-* [ ] Connect Power BI Desktop to SQL Server (`superstore` database)
-* [ ] Build a DAX Date dimension (`dim_date`) and core profitability measures
-* [ ] Design a 2-page interactive executive dashboard
+## 📊 Phase 2: Power BI Data Modeling & Dashboard *(In Progress)*
+
+### Data Model & Time Intelligence (`powerbi/superstore_analysis.pbix`)
+* **SQL Server Integration:** Connected Power BI Desktop to the `superstore` database in Import mode, loading only the 4 clean Star Schema tables (`fact_orders`, `dim_customers`, `dim_products`, `dim_locations`) with verified 1-to-Many single-direction relationships.
+* **Custom DAX Calendar Table:** Engineered a dedicated `Calendar` table bounded dynamically between `MIN(fact_orders[order_date])` and `MAX(fact_orders[ship_date])`, enriched with `Year`, `Quarter`, `MonthName`, `MonthNumber`, `Year-Month`, `YearMonth` (chronological sort key), `DayName`, `DayNumber`, and `WeekdayNumber`, and marked as the official Date Table.
+* **Role-Playing Date Relationships:** Configured an **active** relationship on `order_date` for primary sales analysis alongside an **inactive** relationship on `ship_date` to support shipping-time calculations via `USERELATIONSHIP()`.
+
+### Next Steps
+* [ ] Create core profitability and discount DAX measures (`Total Sales`, `Total Profit`, `Profit Margin %`, `Avg Discount %`, `Avg Shipping Days`)
+* [ ] Design the 2-page interactive executive dashboard (Overview & Discount/Regional Deep Dive)
 * [ ] Document final business recommendations & attach dashboard screenshots
+
 
 ---
 
