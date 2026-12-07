@@ -42,12 +42,113 @@ Instead of connecting a flat CSV directly to Power BI, I engineered a relational
 * **SQL Server Integration:** Connected Power BI Desktop to the `superstore` database in Import mode, loading only the 4 clean Star Schema tables (`fact_orders`, `dim_customers`, `dim_products`, `dim_locations`) with verified 1-to-Many single-direction relationships.
 * **Custom DAX Calendar Table:** Engineered a dedicated `Calendar` table bounded dynamically between `MIN(fact_orders[order_date])` and `MAX(fact_orders[ship_date])`, enriched with `Year`, `Quarter`, `MonthName`, `MonthNumber`, `Year-Month`, `YearMonth` (chronological sort key), `DayName`, `DayNumber`, and `WeekdayNumber`, and marked as the official Date Table.
 * **Role-Playing Date Relationships:** Configured an **active** relationship on `order_date` for primary sales analysis alongside an **inactive** relationship on `ship_date` to support shipping-time calculations via `USERELATIONSHIP()`.
+* **Discount Tier (calculated column in fact_orders):** Groups each order line into No Discount (0%), Low (1%-20%), Medium (21%-40%) and High (41%+), so discount impact can be analyzed in the same way on every page.
 
-### Next Steps
-* [ ] Create core profitability and discount DAX measures (`Total Sales`, `Total Profit`, `Profit Margin %`, `Avg Discount %`, `Avg Shipping Days`)
-* [ ] Design the 2-page interactive executive dashboard (Overview & Discount/Regional Deep Dive)
-* [ ] Document final business recommendations & attach dashboard screenshots
+### Key Measures
 
+| Measure | What it does |
+|---|---|
+| Total Sales / Total Profit | Sum of `sales` and `profit` |
+| Profit Margin % | Total Profit divided by Total Sales |
+| Avg Discount % | Average discount across order lines |
+| Total Orders | Distinct count of `order_id` (5,009), not the 9,994 line items |
+| Orders by Ship Date | Same count, but filtered through the inactive `ship_date` relationship |
+| Loss-Making Profit / Sales | Profit and sales of only those order lines where `profit < 0` |
+| Orders with Loss-Making Lines | Orders that contain at least one line with `profit < 0` |
+| Loss Rate Orders % / Sales % / Profit % | Loss-making share of orders, sales and profit |
+
+### Dashboard Pages
+**Page 1: Overview** answers *what is happening*.
+* Slicers: Year, Region, Segment
+* KPI cards: Total Sales, Total Profit, Profit Margin %, Total Orders
+* Pie chart: share of Total Profit by Region (tooltip shows Total Sales and Profit by Margin %)
+* Clustered bar: Total Sales and Total Profit by Category, with drill-down to Sub-Category
+* Column + line chart: Total Sales and Profit Margin % by Year-Month
+* Ribbon chart: Total Sales by Category across years (shows the rank of each category)
+
+**Page 2: Loss Analysis** answers *why profit is lost*.
+* Slicers: Year, Category, Sub-Category
+* KPI cards: Loss-Making Profit, Loss-Making Sales, Loss Rate Orders %, Loss Making Shipped Orders
+* Column + line chart: Total Profit and Profit Margin % by Discount Tier
+* Bar chart: Loss-Making Profit by Region, with drill-down to State
+* Clustered bar: Total Sales and Total Profit by Category, with drill-down to Sub-Category
+* Product table: every product with a loss, sorted by Loss-Making Profit (Total Sales, Total Profit, Loss-Making Profit, Avg Discount %)
+* Clicking a discount tier or a region filters the product table, so the products behind each bar are visible.
+
+---
+
+## 🔎 Key Findings: Overview
+The Overview page describes *what* is happening. The reasons behind the losses are analyzed on the Loss Analysis page *(findings to be added)*.
+
+### Headline numbers (2014-2017, no filters)
+
+| Metric | Value |
+|---|---|
+| Total Sales | $2,297,200.86 |
+| Total Profit | $286,817.02 |
+| Profit Margin | 12.49% |
+| Total Orders | 5,009 |
+
+The Year, Region and Segment slicers show how the margin changes over time, across regions and across customer segments.
+
+### Profit by region (pie chart)
+
+| Region | Total Sales | Total Profit | Share of Total Profit | Profit Margin % |
+|---|---|---|---|---|
+| West | $725,457 | $108,418 | 37.8% | 14.9% |
+| East | $678,781 | $91,522 | 32.0% | 13.5% |
+| South | $391,721 | $47,169 | 16.5% | 12.04% |
+| Central | $501,239 | $39,706 | 14.0% | 7.92% |
+
+* West is the largest region in both sales and profit.
+* **Central has higher sales than South ($501,239 vs. $391,721) but lower profit ($39,706 vs. $47,169).** It brings the smallest share of profit (14%) of all four regions.
+
+### Sales and profit by category (clustered bar chart with drill-down)
+
+| Category | Total Sales | Total Profit |
+|---|---|---|
+| Technology | $836,154 | $145,454 |
+| Furniture | $741,999 | $18,871 |
+| Office Supplies | $719,047 | $122,490 |
+
+* Technology has the highest sales and the highest profit, and none of its sub-categories has a negative profit.
+* **Furniture is second in sales, but its profit is the smallest of the three categories** ($18,871 on $741,999 in sales). Its profit margin stayed between 1.6% and 3.5% every year (2014: 3.5%, 2015: 1.77%, 2016: 3.5%, 2017: 1.6%), while Technology's was between 12.3% and 20.6% (2014: 12.3%, 2015: 20.6%, 2016: 17.6%, 2017: 18.6%).
+* With the drill-down to sub-categories, **Tables and Bookcases (Furniture) and Supplies (Office Supplies) have a negative total profit.**
+
+### Category ranking over the years (ribbon chart)
+
+| Year | 1st in sales | 2nd | 3rd |
+|---|---|---|---|
+| 2014 | Technology | Furniture | Office Supplies |
+| 2015 | Furniture | Technology | Office Supplies |
+| 2016 | Technology | Furniture | Office Supplies |
+| 2017 | Technology | Office Supplies | Furniture |
+
+* Technology is first in 2014, 2016 and 2017.
+* Furniture is first in 2015, but is last in 2017.
+* Office Supplies is last until 2016 and rises to second place in 2017.
+* The ribbon chart shows the **rank** of each category, not the amount of sales, so a lower rank does not by itself mean that sales fell.
+
+### Questions raised by the Overview
+These questions are investigated on the Loss Analysis page:
+1. Why does Central earn less profit than South even though it sells more?
+2. Why does Furniture earn such a small profit on high sales?
+3. Why do Tables, Bookcases and Supplies have negative profit?
+4. Why does Furniture fall in the ranking after 2015?
+
+---
+
+## 🧠 Analytical Notes
+* **Orders vs. lines:** the fact table has 9,994 rows (order lines), but `Total Orders` counts distinct `order_id`, which gives 5,009.
+* **Order date vs. ship date:** `Orders by Ship Date` uses the inactive `ship_date` relationship, so an order placed in December and shipped in January falls in different years in the two measures.
+* **What a "loss-making order" means:** an order is counted when at least one of its lines has negative profit. This keeps the focus on profit leakage. The alternative, orders with a negative total, nets losses against gains inside the order and hides leakage.
+
+## 🚀 Next Steps
+* [ ] Add the Year-Month sales and margin trend findings to the Overview analysis
+* [ ] Add the Loss Analysis findings (discount tiers, regions and states, products)
+* [ ] Add dashboard screenshots
+* [ ] Add a PDF report with the dashboard, the analysis, and a description of each visual
+* [ ] Add a Customers page (top customers by total profit)
 
 ---
 
@@ -57,7 +158,8 @@ Instead of connecting a flat CSV directly to Power BI, I engineered a relational
 │   └── raw/                   # Raw Kaggle Superstore CSV dataset
 ├── sql/
 │   └── 01_build_star_schema.sql  # DDL & ETL script for Star Schema creation
-├── powerbi/                   # Power BI (.pbix) report file (Upcoming)
+├── powerbi/
+│   └── superstore_analysis.pbix  # Power BI report (Overview + Loss Analysis)
 ├── images/                    # Dashboard screenshots (Upcoming)
 ├── LICENSE                    # MIT License
 └── README.md
