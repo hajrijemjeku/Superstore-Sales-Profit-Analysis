@@ -149,13 +149,28 @@ January 2015 had only 18K in sales, so a small number of loss-making lines was e
 * February 2014 and January 2015 had 28 and 29 orders and an average discount of 17.6% and 17.8%, but margins of 19% and -18.05%.
 * April 2014 and July 2014 had 66 and 65 orders, with margins of 12.3% and -2.5%.
 
+**Looking at the products of January 2015 (the month with the lowest margin) shows a clearer pattern.** The products with a negative margin were all sold with an average discount of 30% or more, except one (20% discount, margin -11%). The products with a positive margin were sold with 0% or 20% discount, except one (40% discount, margin 10%). This comes from one month only.
+
+**Total Profit by discount tier in four months**
+
+| Month | No Discount (0%) | Low (1%-20%) | Medium (21%-40%) | High (41%+) | Total Profit |
+|---|---|---|---|---|---|
+| February 2014 | $836.88 | $99.98 | no sales | -$74.56 | $862.30 |
+| January 2015 | $801.92 | $388.33 | -$2,963.11 | -$1,508.14 | -$3,281.00 |
+| October 2016 | $16,189.46 | $2,579.86 | -$500.24 | -$2,025.94 | $16,243.14 |
+| March 2017 | $14,827.93 | $1,485.42 | -$644.15 | -$917.32 | $14,751.88 |
+
+* **In all four months the pattern is the same:** the tiers above 20% discount (Medium and High) lost money, and the tiers up to 20% earned money.
+* **January 2015 had the weakest profit from sales without discount ($802) and the largest losses in the Medium tier (-$2,963).** October 2016 and March 2017 also lost money above 20% discount, but their sales without discount earned $16,189 and $14,828, which was enough to leave margins of 27.2% and 25%.
+* **The same pattern holds in every year from 2014 to 2017:** the Medium and High tiers have a negative profit, and the No Discount and Low tiers have a positive profit.
+* **It also holds month by month (all 48 months):** the High tier is negative in every month, and the Low and No Discount tiers are positive in every month. The Medium tier is negative in every month except one, where it is slightly positive (+$20.30).
+
 ### Questions raised by the Overview
 These questions are investigated on the Loss Analysis page:
 1. Why does Central earn less profit than South even though it sells more?
 2. Why does Furniture earn such a small profit on high sales?
 3. Why do Tables, Bookcases and Supplies have negative profit?
 4. Why does Furniture fall in the ranking after 2015?
-5. What drives the monthly margin, if it is not the average discount or the number of orders?
 
 ---
 
