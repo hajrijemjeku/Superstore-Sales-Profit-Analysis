@@ -93,12 +93,12 @@ The Year, Region and Segment slicers show how the margin changes over time, acro
 
 ### Profit by region (pie chart)
 
-| Region | Total Sales | Total Profit | Share of Total Profit | Profit Margin % |
-|---|---|---|---|---|
-| West | $725,457 | $108,418 | 37.8% | 14.9% |
-| East | $678,781 | $91,522 | 32.0% | 13.5% |
-| South | $391,721 | $47,169 | 16.5% | 12.04% |
-| Central | $501,239 | $39,706 | 14.0% | 7.92% |
+| Region | Total Sales | Total Profit | Share of Total Profit |
+|---|---|---|---|
+| West | $725,457 | $108,418 | 37.8% |
+| East | $678,781 | $91,522 | 32.0% |
+| South | $391,721 | $47,169 | 16.5% |
+| Central | $501,239 | $39,706 | 14.0% |
 
 * West is the largest region in both sales and profit.
 * **Central has higher sales than South ($501,239 vs. $391,721) but lower profit ($39,706 vs. $47,169).** It brings the smallest share of profit (14%) of all four regions.
@@ -129,12 +129,33 @@ The Year, Region and Segment slicers show how the margin changes over time, acro
 * Office Supplies is last until 2016 and rises to second place in 2017.
 * The ribbon chart shows the **rank** of each category, not the amount of sales, so a lower rank does not by itself mean that sales fell.
 
+### Monthly sales and margin (column + line chart)
+
+* **September, November and December are the three highest-sales months in every year.** January and February are the weakest months in 2014, 2015 and 2016. In 2017, February is the lowest month (20K), but January reached 44K.
+* The best month of each year was 82K (September 2014), 76K (November 2015), 97K (December 2016) and 118K (November 2017).
+* **The profit margin changes a lot from month to month,** from -18.05% in January 2015 to 27.2% in October 2016.
+* **A month with high sales is not automatically a high-profit month.** November 2017 has the highest sales of all months but earned less profit than October 2016, which sold about half as much.
+
+| Month | Total Sales | Total Profit | Profit Margin % | Avg Discount % |
+|---|---|---|---|---|
+| January 2015 | 18K | -$3,281 | -18.05% | 17.8% |
+| October 2016 | 60K | $16.2K | 27.2% | 14.7% |
+| March 2017 | 58.9K | $14.7K | 25% | 13% |
+| November 2017 | 118.5K | $9.7K | 8.2% | 16% |
+
+January 2015 had only 18K in sales, so a small number of loss-making lines was enough to push the margin below zero.
+
+**Neither the average discount nor the number of orders explains the monthly margin.** The average discount of a month stays between 9.64% and 19.4%, and sorting all months by it shows no clear link with the margin. Months with almost the same discount and number of orders have very different margins:
+* February 2014 and January 2015 had 28 and 29 orders and an average discount of 17.6% and 17.8%, but margins of 19% and -18.05%.
+* April 2014 and July 2014 had 66 and 65 orders, with margins of 12.3% and -2.5%.
+
 ### Questions raised by the Overview
 These questions are investigated on the Loss Analysis page:
 1. Why does Central earn less profit than South even though it sells more?
 2. Why does Furniture earn such a small profit on high sales?
 3. Why do Tables, Bookcases and Supplies have negative profit?
 4. Why does Furniture fall in the ranking after 2015?
+5. What drives the monthly margin, if it is not the average discount or the number of orders?
 
 ---
 
@@ -144,7 +165,6 @@ These questions are investigated on the Loss Analysis page:
 * **What a "loss-making order" means:** an order is counted when at least one of its lines has negative profit. This keeps the focus on profit leakage. The alternative, orders with a negative total, nets losses against gains inside the order and hides leakage.
 
 ## 🚀 Next Steps
-* [ ] Add the Year-Month sales and margin trend findings to the Overview analysis
 * [ ] Add the Loss Analysis findings (discount tiers, regions and states, products)
 * [ ] Add dashboard screenshots
 * [ ] Add a PDF report with the dashboard, the analysis, and a description of each visual
