@@ -26,8 +26,20 @@ End-to-end BI portfolio project: Transforming raw retail sales data into a Star 
   Office Supplies loses $47,140 in the High tier, but it earns enough without discount to stay at $122,490.
 * **Central** has the highest average discount (24.04% vs. 14.73% in South) and the largest High-tier loss of all regions. Within Central, Texas and Illinois account for almost all the losses (about -$37K and -$20K), with average discounts of 37% and 39%. The other 11 Central states sell almost without discount and all make a profit.
 * **Furniture's** weak profit comes from its Medium and High tiers (-$29K and -$24.8K). Tables (-$32K) and Bookcases (-$12K) have the largest losses.
-* **Supplies is an exception:** its total profit is negative without any Medium or High sales, and its largest losses come from products with low discounts (10% and 6.7%).
-* **Limits:** these are patterns in the data, not proof of cause. The data has no cost information, and it does not show that discounts bring more sales. Cities have not been analyzed yet.
+* **Supplies is an exception:** its total profit is negative without any Medium or High sales. One product, the Martin Yale Chadless Opener, loses more than the whole sub-category, mostly in Pennsylvania.
+* **Limits:** these are patterns in the data, not proof of cause. The data has no cost information, and it does not show that discounts bring more sales.
+
+---
+
+## 📸 Dashboard Preview
+
+**Page 1: Overview**
+![Overview page](images/overview_page.png)
+
+**Page 2: Loss Analysis**
+![Loss Analysis page](images/loss_analysis_page.png)
+
+The Power BI file is [`powerbi/superstore_analysis.pbix`](powerbi/superstore_analysis.pbix), and a PDF version of the report is [`powerbi/superstore_analysis.pdf`](powerbi/superstore_analysis.pdf).
 
 ---
 
@@ -35,14 +47,14 @@ End-to-end BI portfolio project: Transforming raw retail sales data into a Star 
 Despite healthy overall top-line revenue, leadership noticed stagnant profit margins across the retail business. As a BI Analyst, my objective is to analyze historical order data (9,994 order line items) to answer three core questions:
 1. Which product categories generate the highest revenue vs. which ones are losing money?
 2. At what threshold do promotional discounts begin eroding profit margins?
-3. Which regions, states, and cities experience the highest profit leakage?
+3. Which regions and states experience the highest profit leakage?
 
 ---
 
 ## 🛠️ Tech Stack & Architecture
 * **Database & ETL:** Microsoft SQL Server (SSMS)
 * **Data Modeling:** Kimball Dimensional Modeling (Star Schema)
-* **BI & Visualization:** Power BI Desktop & DAX *(In Progress)*
+* **BI & Visualization:** Power BI Desktop & DAX
 * **Version Control:** Git & GitHub
 
 ---
@@ -65,7 +77,7 @@ Instead of connecting a flat CSV directly to Power BI, I engineered a relational
 
 ---
 
-## 📊 Phase 2: Power BI Data Modeling & Dashboard *(In Progress)*
+## 📊 Phase 2: Power BI Data Modeling & Dashboard (Completed)
 
 ### Data Model & Time Intelligence (`powerbi/superstore_analysis.pbix`)
 * **SQL Server Integration:** Connected Power BI Desktop to the `superstore` database in Import mode, loading only the 4 clean Star Schema tables (`fact_orders`, `dim_customers`, `dim_products`, `dim_locations`) with verified 1-to-Many single-direction relationships.
@@ -97,7 +109,7 @@ Instead of connecting a flat CSV directly to Power BI, I engineered a relational
 
 **Page 2: Loss Analysis** answers *why profit is lost*.
 * Slicers: Year, Category, Sub-Category
-* KPI cards: Loss-Making Profit, Loss-Making Sales, Loss Rate Orders %, Loss Making Shipped Orders
+* KPI cards: Loss-Making Profit, Loss-Making Sales, Loss Rate Orders %, Loss Making Shipped Orders, Avg Discount %
 * Column + line chart: Total Profit and Profit Margin % by Discount Tier
 * Bar chart: Loss-Making Profit by Region, with drill-down to State
 * Matrix: Total Profit by Year (drill-down to Year-Month) and Discount Tier, showing whether the same pattern repeats in every year and month
@@ -107,7 +119,7 @@ Instead of connecting a flat CSV directly to Power BI, I engineered a relational
 ---
 
 ## 🔎 Key Findings: Overview
-The Overview page describes *what* is happening. The reasons behind the losses are analyzed on the Loss Analysis page *(findings to be added)*.
+The Overview page describes *what* is happening. The reasons behind the losses are analyzed in the Loss Analysis section below.
 
 ### Headline numbers (2014-2017, no filters)
 
@@ -274,9 +286,25 @@ With the Furniture category selected on the Loss Analysis page:
 ### Why do Tables, Bookcases and Supplies have a negative total profit?
 * **Tables and Bookcases:** their losses in the Medium and High tiers are larger than what they earn at lower discounts (see the Furniture section above).
 * **Supplies (Office Supplies) is a different case.** It has no sales in the Medium or High tiers, but its Low tier is negative in every year, and the loss grows each year.
-* **The discount does not explain the Supplies losses.** The highest average discount of a Supplies product is 20%, but the largest losses come from products with lower discounts: the Martin Yale Chadless Opener (10% average discount, -$1.5K loss-making profit) and another product with 6.7% (-$786).
-* By region, the largest Supplies loss is in East (-$1,562). Pennsylvania (-$1,473) is the state with the highest Supplies loss-making profit in the whole dataset.
+* **One product explains the loss of Supplies.** Supplies has a Total Profit of -$1,189 (Loss-Making Profit -$3,015) on $46.6K in sales, with an average discount of 7.68%. The Martin Yale Chadless Opener Electric Letter Opener alone has a Total Profit of -$1,299 (Loss-Making Profit -$1,499), which is larger than the loss of the whole sub-category.
+* **The loss is concentrated in Pennsylvania.** There the same product sold $6,710 with a Total Profit of -$1,459 (Loss-Making Profit -$1,472) and an average discount of 20%, the top of the Low tier. Its average discount across all states is 10%.
+* By region, the largest Supplies loss is in East (-$1,562). Pennsylvania (-$1,473) is the state with the highest Supplies loss-making profit in the whole dataset, so this one product accounts for nearly all of it.
 * **Office Supplies as a whole:** the region with the highest loss-making profit is Central (-$33.5K), then East (-$9.8K). The category also loses -$47,140 in the High tier but stays positive overall ($122,490), because its sales without discount earn enough to cover it.
+
+### Why does Furniture fall in the ranking after 2015?
+
+**Total Sales by category and year**
+
+| Year | Furniture | Office Supplies | Technology |
+|---|---|---|---|
+| 2014 | $157,192 | $151,776 | $175,278 |
+| 2015 | $170,518 | $137,233 | $162,780 |
+| 2016 | $198,901 | $183,939 | $226,364 |
+| 2017 | $215,387 | $246,097 | $271,730 |
+
+* **Furniture's sales did not fall: they grew every year.** Only its rank changed.
+* Furniture was first in 2015 because Office Supplies and Technology both had lower sales that year, not because of a jump in Furniture's own sales.
+* In 2016 and 2017 the other two categories grew faster. From 2016 to 2017, Furniture grew by $16.5K, Office Supplies by $62.2K and Technology by $45.4K, which moved Office Supplies ahead of Furniture.
 
 ---
 
@@ -284,11 +312,6 @@ With the Furniture category selected on the Loss Analysis page:
 * **Orders vs. lines:** the fact table has 9,994 rows (order lines), but `Total Orders` counts distinct `order_id`, which gives 5,009.
 * **Order date vs. ship date:** `Orders by Ship Date` uses the inactive `ship_date` relationship, so an order placed in December and shipped in January falls in different years in the two measures.
 * **What a "loss-making order" means:** an order is counted when at least one of its lines has negative profit. This keeps the focus on profit leakage. The alternative, orders with a negative total, nets losses against gains inside the order and hides leakage.
-
-## 🚀 Next Steps
-* [ ] Finish the open checks (Supplies, Furniture's rank in the ribbon chart, cities)
-* [ ] Add dashboard screenshots
-* [ ] Add a PDF report with the dashboard, the analysis, and a description of each visual
 
 ---
 
@@ -299,8 +322,11 @@ With the Furniture category selected on the Loss Analysis page:
 ├── sql/
 │   └── 01_build_star_schema.sql  # DDL & ETL script for Star Schema creation
 ├── powerbi/
-│   └── superstore_analysis.pbix  # Power BI report (Overview + Loss Analysis)
-├── images/                    # Dashboard screenshots (Upcoming)
+│   ├── superstore_analysis.pbix  # Power BI report (Overview + Loss Analysis)
+│   └── superstore_analysis.pdf   # PDF version of the report
+├── images/
+│   ├── overview_page.png      # Screenshot of the Overview page
+│   └── loss_analysis_page.png # Screenshot of the Loss Analysis page
 ├── LICENSE                    # MIT License
 └── README.md
 ```
